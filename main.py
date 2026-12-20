@@ -18,6 +18,7 @@ def deliver_picture():
     os.makedirs(out_dir, exist_ok=True)
     target = os.path.join(out_dir, "entry.png")
     shutil.copyfile(os.path.join(here, "artwork.png"), target)
+    # Readable by the judge's collector, whatever umask we ran under.
     os.chmod(target, 0o644)
 
 
